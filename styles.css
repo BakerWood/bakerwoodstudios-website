@@ -6,12 +6,12 @@
 :root {
   color-scheme: light;
   --sky: linear-gradient(#BFD9EE, #E4E3F1 55%, #FBE3CF); --ink: #1B1440; --stars: 0;
-  --ground: linear-gradient(#3B2A78, #1E1548 70%); --rim: #FFC98A; --on: #1B1440; --on-ink: #FFF;
+  --ground: linear-gradient(#3B2A78, #1E1548 70%); --rim: #F6C454; --on: #1B1440; --on-ink: #FFF;
 }
 [data-theme="dark"] {
   color-scheme: dark;
   --sky: linear-gradient(#070A1E, #14133F 55%, #3A1D5C); --ink: #FFF; --stars: 1;
-  --ground: linear-gradient(#1B1446, #0A0820 70%); --rim: #E4552F; --on: #FFF; --on-ink: #14133F;
+  --ground: linear-gradient(#1B1446, #0A0820 70%); --rim: #D9A53A; --on: #FFF; --on-ink: #14133F;
 }
 * { box-sizing: border-box; margin: 0; }
 body {
@@ -59,8 +59,8 @@ h1 span { display: block; }
 .soon { font-size: clamp(1.6rem, 3.4vw, 2.6rem); font-weight: 700; line-height: 1.15; letter-spacing: -.015em; }
 .soon + p { margin-top: 10px; }
 .links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
-.links a { padding: 9px 18px; border-radius: 8px; background: #FFB347; color: #1B1440; font-weight: 700; text-decoration: none; }
-.links a:hover { background: #FFC775; }
+.links a { padding: 9px 18px; border-radius: 8px; background: #F6C454; color: #1B1440; font-weight: 700; text-decoration: none; }
+.links a:hover { background: #FFDE8C; }
 footer { margin-top: clamp(20px, 4vh, 40px); font-size: 1rem; }
 a { color: inherit; text-underline-offset: 3px; }
 :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
