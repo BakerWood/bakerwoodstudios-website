@@ -44,8 +44,8 @@ h1 {
 }
 h1 span { display: block; }
 .sky > .planet {
-  position: absolute; right: clamp(-30px, 5vw, 90px); bottom: clamp(20px, 7vh, 80px);
-  width: clamp(230px, min(42vw, 62vh), 620px); height: auto;
+  position: absolute; right: clamp(-30px, 5vw, 90px); bottom: clamp(20px, 6vh, 80px);
+  width: clamp(230px, min(38vw, 50vh), 620px); height: auto;
 }
 .sky > h1 { z-index: 1; }
 /* The curved horizon of the world in front. */
@@ -58,6 +58,9 @@ h1 span { display: block; }
 .ground > * { position: relative; }
 .soon { font-size: clamp(1.6rem, 3.4vw, 2.6rem); font-weight: 700; line-height: 1.15; letter-spacing: -.015em; }
 .soon + p { margin-top: 10px; }
+.links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+.links a { padding: 9px 18px; border-radius: 8px; background: #FFB347; color: #1B1440; font-weight: 700; text-decoration: none; }
+.links a:hover { background: #FFC775; }
 footer { margin-top: clamp(20px, 4vh, 40px); font-size: 1rem; }
 a { color: inherit; text-underline-offset: 3px; }
 :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
