@@ -56,11 +56,56 @@ h1 span { display: block; }
 }
 [data-theme="dark"] .ground::before { background: #1B1446; }
 .ground > * { position: relative; }
-.soon { font-size: clamp(1.6rem, 3.4vw, 2.6rem); font-weight: 700; line-height: 1.15; letter-spacing: -.015em; }
-.soon + p { margin-top: 10px; }
+.lead { font-size: clamp(1.6rem, 3.4vw, 2.6rem); font-weight: 700; line-height: 1.15; letter-spacing: -.015em; }
+.lead + p { margin-top: 10px; }
 .links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
 .links a { padding: 9px 18px; border-radius: 8px; background: #F6C454; color: #1B1440; font-weight: 700; text-decoration: none; }
 .links a:hover { background: #FFDE8C; }
 footer { margin-top: clamp(20px, 4vh, 40px); font-size: 1rem; }
 a { color: inherit; text-underline-offset: 3px; }
 :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+
+/* Home page: the art below the horizon. */
+.home { --deep: #1E1548; background: var(--deep); color: #FFF; }
+[data-theme="dark"] .home { --deep: #0A0820; }
+.home main { overflow-x: clip; }
+.home .sky { flex: none; min-height: clamp(430px, 64vh, 760px); }
+h2 { font-size: clamp(2.4rem, 6vw, 5rem); font-weight: 800; font-stretch: 84%; line-height: .95; letter-spacing: -.012em; }
+.intro p { margin-top: 10px; }
+.endurance { padding-top: clamp(40px, 7vh, 80px); }
+.endurance .intro { padding: 0 var(--pad) clamp(22px, 4vh, 36px); }
+/* The two ships meet bow to bow, split by lightning like the "One Drop of Me" cover. */
+.faceoff { position: relative; display: flex; overflow: hidden; }
+.ship { flex: 1; overflow: hidden; }
+.ship img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.bolt { position: absolute; left: 50%; top: 0; width: 40px; height: 100%; margin-left: -20px; overflow: visible; }
+.bolt path { stroke: #FFF; stroke-width: 5; stroke-linejoin: round; filter: drop-shadow(0 0 7px #8FD3FF) drop-shadow(0 0 16px #4FB4FF); }
+.music {
+  display: grid; grid-template-columns: 1fr 1fr 1fr; gap: clamp(20px, 3vw, 44px); align-items: center;
+  padding: clamp(56px, 10vh, 110px) var(--pad);
+}
+.music img { display: block; width: 100%; height: auto; border-radius: 8px; }
+.sign { position: relative; background: #0B0F1E; }
+.sign img { display: block; width: min(100%, 1536px); aspect-ratio: 2 / 1; height: auto; object-fit: cover; object-position: 50% 30%; margin: 0 auto; }
+.sign::after { content: ""; position: absolute; inset: 0; background: linear-gradient(var(--deep), transparent 22% 62%, #0B0F1E); }
+.sign footer { position: absolute; z-index: 1; left: var(--pad); bottom: 24px; margin: 0; }
+@media (max-width: 760px) {
+  .faceoff { flex-direction: column; }
+  .bolt { display: none; }
+  .ship + .ship { border-top: 3px solid #F6C454; }
+  .music { grid-template-columns: 1fr 1fr; gap: 14px; }
+  .music .intro { grid-column: 1 / -1; margin-bottom: 10px; }
+  .sign img { aspect-ratio: 1024 / 660; }
+}
+@media (min-width: 1537px) {
+  .sign img { -webkit-mask: linear-gradient(90deg, transparent, #000 5% 95%, transparent); mask: linear-gradient(90deg, transparent, #000 5% 95%, transparent); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .planet { animation: drift 9s ease-in-out infinite alternate; }
+  .ship img { animation: swell 14s ease-in-out infinite alternate; }
+  .ship + .ship img { animation-delay: -7s; }
+  .bolt { animation: flicker 5s linear infinite; }
+}
+@keyframes drift { to { transform: translateY(-12px) rotate(2deg); } }
+@keyframes swell { from { transform: scale(1.03) translateY(.8%); } to { transform: scale(1.03) translateY(-.8%); } }
+@keyframes flicker { 0%, 90%, 94%, 100% { opacity: 1; } 92%, 96% { opacity: .55; } }
